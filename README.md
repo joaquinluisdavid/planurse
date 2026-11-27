@@ -176,5 +176,29 @@ React Router URLs, and deploys `dist` to Pages.
    workflow's `404.html` SPA fallback. The `public/_redirects` file is for
    Netlify, not GitHub Pages.
 
+## Deploy to Vercel
+
+This is a Vite single-page application. The included [`vercel.json`](vercel.json)
+keeps client-side React Router URLs working when a user opens or refreshes a
+nested route directly.
+
+1. Import `joaquinluisdavid/planurse` into Vercel and keep the detected Vite
+   defaults: build command `npm run build`, output directory `dist`, and the
+   repository root as the project root.
+2. In the Vercel project settings, add `VITE_SUPABASE_URL` and
+   `VITE_SUPABASE_PUBLISHABLE_KEY` as environment variables for every
+   environment that should access Supabase. These are public client values;
+   never add a Supabase `service_role` or secret key to a `VITE_*` variable.
+3. Deploy the project, then copy its HTTPS production URL into Supabase Auth
+   URL Configuration as the Site URL. Add that URL and
+   `<production-url>/update-password` to the allowed redirect URLs. Keep the
+   local development URLs too if needed.
+4. Confirm all eight database migrations are applied and complete the
+   two-user RLS isolation checks before using account data.
+
+Vercel uses `/` as the application base path, unlike the `/planurse/` base path
+used by the GitHub Pages workflow. The public `/demo` walkthrough is available
+at `<production-url>/demo`.
+
 Do not market the service as HIPAA compliant or use it for patient records
 based solely on these technical controls.
